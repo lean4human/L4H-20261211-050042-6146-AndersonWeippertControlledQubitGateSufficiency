@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The empty target register is represented by the unique empty bit string and a one-dimensional matrix space.",
+      "clause": "unitary-domain",
+      "conclusion": "Every such unitary meeting the two further premises is tested for membership of its controlled gate in the larger hierarchy.",
+      "definitions": "Functions from a finite index of target sites to the two-element residue ring are bit strings. Matrix rows and columns use that same computational basis.",
+      "dependencies": "Mathlib supplies the matrix unitary group and the standard finite function and complex matrix types.",
+      "hypotheses": "The target requires full complex unitarity, consistent with the controlled-unitary setup and the single-qubit examples in Section Three.",
+      "nonvacuity": "The identity matrix is a unitary in every target dimension and meets the Pauli membership and exact-order premises.",
+      "quantifiers": "Both the target qubit count and the target unitary are universally quantified before any of the three witnesses are selected.",
+      "scope_and_credit": "Anderson and Weippert define controlled-unitary gates in the first subsection of Section One and ask the sufficiency question in Section Three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty product contributes one when there are zero target sites. Multiplication by the scalar then gives the one-dimensional Pauli group.",
+      "clause": "pauli-words",
+      "conclusion": "The entry formula yields exactly the displayed tensor products of bit flips and diagonal Pauli signs, multiplied by their overall phase.",
+      "definitions": "The shift checks that the output bit equals the input bit plus the shift bit. The sign comes from the clock bit multiplied by the input bit, the entry rule for shift times clock.",
+      "dependencies": "The formula uses finite products, scalar multiplication and modular arithmetic. The imaginary factor of a conventional Pauli word is absorbed into the prefactor.",
+      "hypotheses": "The single prefactor has complex norm one. The shift and sign exponents range over the two residue classes at each site.",
+      "nonvacuity": "Choosing both exponent vectors to be zero and the scalar to be one gives the identity Pauli matrix.",
+      "quantifiers": "For each Pauli matrix one complex phase and two bit vectors are existentially chosen. The entry formula takes the product over all target sites.",
+      "scope_and_credit": "After Lemma Two dot One the paper describes Pauli strings multiplied by a phase on the unit circle, the convention used in the frozen file.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty level zero makes the natural-number recursion total and forces every membership witness to be positive.",
+      "clause": "hierarchy-recursion",
+      "conclusion": "A higher-level unitary qualifies exactly when all of its Pauli conjugates belong to the previous level.",
+      "definitions": "Level one is the Pauli set. Matrix star is the conjugate transpose and each higher level is defined in terms of the preceding level.",
+      "dependencies": "The recursion uses the frozen Pauli definition and ordinary matrix conjugation.",
+      "hypotheses": "Every matrix at level two or higher is required to be unitary. Pauli matrices at level one are already unitary.",
+      "nonvacuity": "At level one the test is Pauli membership, so the identity has a witness independently of the open question.",
+      "quantifiers": "The recursion tests conjugation of every member of the Pauli set at each successor above level one.",
+      "scope_and_credit": "Equation One in Section One gives the hierarchy. Section Two states the necessary and sufficient Pauli conjugation test for a fixed level.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Level zero is empty, so the input level is positive. Any witnessing input level suffices.",
+      "clause": "finite-input-level",
+      "conclusion": "Finite membership of the target is a premise of the implication. The consequent tests the gate on the enlarged register.",
+      "definitions": "This is membership in the hierarchy for the target register alone under the frozen convention for Pauli phases.",
+      "dependencies": "This premise uses the frozen recursive hierarchy. Corollary Two dot Two dot One supplies its source context.",
+      "hypotheses": "The unitary target must lie at some finite level and satisfy the separate exact-order premise.",
+      "nonvacuity": "An identity target gives a first-level witness and also meets the independent exact-order premise.",
+      "quantifiers": "For each target gate the input hypothesis asks for some natural-number witness for its hierarchy level.",
+      "scope_and_credit": "The original authors first prove necessity of target membership, then ask whether the two conditions together suffice.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Exponent zero yields order one. A zero sentinel for infinite order falls outside the positive powers of two.",
+      "clause": "exact-dyadic-order",
+      "conclusion": "The exact-order equation is a premise of the sufficiency implication. The consequent asks for an output level that may depend on the input.",
+      "definitions": "The finite order of the matrix is the least positive exponent returning the actual identity under matrix multiplication.",
+      "dependencies": "The signed equality of the block powers in Theorem Two dot Four keeps track of phase relative to the identity block.",
+      "hypotheses": "The hypothesis requires exact matrix order a power of two. Returning a scalar multiple alone leaves exact order to be determined.",
+      "nonvacuity": "The identity gives exponent zero. A single-qubit bit flip has order two and is in the first hierarchy level.",
+      "quantifiers": "The order exponent is existentially quantified independently of both hierarchy witnesses and may be any natural number.",
+      "scope_and_credit": "Anderson and Weippert derive the signed block condition in Section Two and discuss powers-of-two order in Section Three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For zero target bits the identity and target blocks become scalar diagonal entries on the control qubit.",
+      "clause": "controlled-gate",
+      "conclusion": "The displayed controlled matrix is the operator tested for membership on the enlarged register.",
+      "definitions": "The first coordinate is the control. Removing it leaves the target coordinates used to evaluate the equal-control blocks.",
+      "dependencies": "The first coordinate and the tails of the finite functions implement the computational-basis projector formula.",
+      "hypotheses": "The target is unitary. The control-zero block is identity, the control-one block is the target and unequal-control entries are zero.",
+      "nonvacuity": "An identity target gives the identity on the larger register, directly from the two diagonal blocks.",
+      "quantifiers": "Each target determines one controlled operator for all pairs of computational-basis bit strings with one extra bit.",
+      "scope_and_credit": "The first subsection of Section One fixes the leftmost control and the active basis-one state.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The witness is positive because level zero is empty. The question allows any finite output level.",
+      "clause": "finite-output-level",
+      "conclusion": "A proof gives a finite level for every eligible controlled gate. A disproof gives an eligible target whose controlled gate belongs to no finite level.",
+      "definitions": "The output hierarchy uses the same recursive construction with one additional qubit.",
+      "dependencies": "The implication uses the frozen hierarchy and controlled matrix. Its output witness is separate from the input witness.",
+      "hypotheses": "The premises are unitarity, finite input hierarchy membership and exact matrix order a power of two.",
+      "nonvacuity": "Identity targets are admissible and their controlled identities lie at level one of the larger hierarchy.",
+      "quantifiers": "Each eligible gate is required to have some natural-number output level after all its premises hold.",
+      "scope_and_credit": "This is the first question in the final paragraph on printed page six. The following question concerns the least level, and Section Four concerns order necessity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The manuscript makes the empty tensor product explicit. The additional control still occupies coordinate zero.",
+      "clause": "zero-target-bits",
+      "conclusion": "Controlling a scalar unitary gives a diagonal one-qubit gate. The dyadic scalar case is within the diagonal family discussed in Section Three.",
+      "definitions": "The Pauli product over an empty set of sites gives the one-dimensional identity before multiplication by the phase.",
+      "dependencies": "The finite product and the unique empty function give the conventional one-dimensional interpretation.",
+      "hypotheses": "The exact-order and finite-membership premises are retained for the scalar target gate on the empty register.",
+      "nonvacuity": "Unit scalar one is an exact-order-one Pauli and its controlled gate is the one-qubit identity.",
+      "quantifiers": "The universal target count includes zero. The empty register has one basis row and column indexed by the empty string.",
+      "scope_and_credit": "The authors describe qubit targets and equal-size blocks. The frozen manuscript explicitly includes the resulting scalar endpoint.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Order one characterizes the identity. For scalar targets the admissible phases have exact order a power of two.",
+      "clause": "exact-relative-phase",
+      "conclusion": "In the signed test on the two blocks the adjoint power equals plus or minus the target power, forcing a higher power to be the exact identity.",
+      "definitions": "The order equation returns the actual identity. A scalar multiplying only the target changes one block of the controlled gate.",
+      "dependencies": "For a unitary the adjoint is its inverse. Moving powers to one side of the signed equality produces plus or minus identity and squaring yields identity.",
+      "hypotheses": "A power returning a nonidentity scalar is insufficient to determine exact order. The scalar is part of the original unitary matrix.",
+      "nonvacuity": "The scalar negative identity gives an example whose phase is recorded by exact order and retained by the control operation.",
+      "quantifiers": "The order witness is for the given matrix with its phase fixed as part of the input. There is no choice of a phase representative.",
+      "scope_and_credit": "The original authors give the signed constraint in Theorem Two dot Four. This constraint tests powers of the matrices without quotienting the two blocks by separate phases.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "46092b3cfd2e22a4ead0cae163e14b0e1fc98ec8ca97275d75518636d3b96ae9",
+  "repository": "lean4human/L4H-20261211-050042-6146-AndersonWeippertControlledQubitGateSufficiency",
+  "reviewer_operation": "site-review-eD4ET5e7GVcgYcK-8gM0j8JevY29L-z3u2vA4qZ8p30",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The final paragraph of Section Three on printed page six explicitly asks for sufficiency. Corollary Two dot Two dot One gives finite hierarchy membership of the target as a necessary condition. For a controlled unitary, the power terms in Theorem Two dot Four are inverse powers of the target and agree up to sign. Squaring after moving one power to the other side gives an exact power-of-two identity. Exact order a power of two also makes both power terms the identity at a sufficiently large common exponent, so that their signed equality and Pauli requirements hold. The frozen manuscript uses the full signed condition to specify exact order while allowing arbitrary unit-circle Pauli phases. It retains unitarity, finite input membership and the order premise and asks for finite output membership. The next question asks for a rise of exactly one in the least level and the independent Section Four conjecture asks for order necessity for prime-dimensional qudits. The appendix presents an alternative necessary-direction argument. The clauses anchor the definitions, quantification, endpoint conventions and implication in the frozen manuscript and Lean source.",
+  "source_digest": "001a6db4c263b4718881acc35151587ccbbe82e15edd14f5510db11bf1676421",
+  "target_id": "proposition"
+}
