@@ -24,6 +24,30 @@
           "value": "判定精确矩阵阶为二的幂且属于某个有限 Clifford 层级的量子比特酉门，在加入一个控制位后是否仍属于某个有限层。"
         }
       },
+      "review": {
+        "boundary_cases": "Level zero is empty, exponent zero admits the identity and the empty register is represented by a one-dimensional block. Its controlled scalar is diagonal.",
+        "correspondence": {
+          "conclusion": "The controlled operator belongs to some finite hierarchy level on the enlarged register. The witness may depend on the target gate.",
+          "correspondence": "The two premises encode target membership and the signed block-power condition specialized to qubit control. The resulting Lean implication expresses a positive answer to the sufficiency question.",
+          "definitions": "Section One fixes the control block and hierarchy recursion. Section Two permits unit-circle Pauli phases. The formalization uses computational bit strings, matrix conjugate transpose and exact matrix order.",
+          "hypotheses": "Quantify over all finite target registers and their unitary matrices. Require a finite input level and exact order equal to two raised to a nonnegative integer.",
+          "reviewer": "site-review-eD4ET5e7GVcgYcK-8gM0j8JevY29L-z3u2vA4qZ8p30",
+          "scope": "The frozen proposition asks for finite output membership. The adjacent question asks for a particular least level, and the conjecture on printed page seven asks for a necessary condition for qudit control.",
+          "source_statement": "The first question in the final paragraph on printed page six asks whether the necessary conditions from Section Two are sufficient for qubit controlled gates."
+        },
+        "dependencies": "The frozen file imports Mathlib and defines its own Pauli set, hierarchy and controlled gate. The source interpretation uses the signed block equality and the convention for Pauli phases.",
+        "domains": "The computational basis consists of finite strings of bits. Both Pauli exponents are bits at every site and the Pauli phase has complex norm one.",
+        "evidence": {
+          "audit_sha256": "e9f658a3dde92f391c91c8adbde95db72c4a465a2181cd2d04b304b470b5e8db",
+          "owner_pull_request": 1,
+          "proposal_sha256": "46092b3cfd2e22a4ead0cae163e14b0e1fc98ec8ca97275d75518636d3b96ae9"
+        },
+        "nonvacuity": "The identity is unitary, is a first-level Pauli and has order one. A single-qubit bit flip also meets the assumptions and has order two.",
+        "preparer": "site-publication-fc3d8d46e1a6eead2328e0d097a2c8a975eeddd8",
+        "reviewer": "site-review-eD4ET5e7GVcgYcK-8gM0j8JevY29L-z3u2vA4qZ8p30",
+        "source_sha256": "001a6db4c263b4718881acc35151587ccbbe82e15edd14f5510db11bf1676421",
+        "target_digest": "c9f68a06bfa905726de66c53aa9d63586e1721af7fd5d7bac8d0edad332b8fce"
+      },
       "source": {
         "authors": [
           "Jonas T. Anderson",
@@ -35,7 +59,7 @@
         "revision": "fc3d8d46e1a6eead2328e0d097a2c8a975eeddd8",
         "sha256": "001a6db4c263b4718881acc35151587ccbbe82e15edd14f5510db11bf1676421"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c9f68a06bfa905726de66c53aa9d63586e1721af7fd5d7bac8d0edad332b8fce"
     }
   }
