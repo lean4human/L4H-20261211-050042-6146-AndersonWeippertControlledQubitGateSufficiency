@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-050042-6146-AndersonWeippertControlledQubitGateSufficiency",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every nonnegative integer $n$, let $U$ be an $n$-qubit unitary. Suppose that $U$ belongs to a finite level of the $n$-qubit Clifford hierarchy and that its exact matrix order is $2^m$ for some integer $m\\geq 0$. Must the gate\n$$\nC(U)=\\operatorname{diag}(I_{2^n},U)\n$$\nbelong to a finite level of the $(n+1)$-qubit Clifford hierarchy? The leftmost qubit controls the gate and applies $U$ on the $\\lvert 1\\rangle$ block.",
+          "title": "Anderson and Weippert’s sufficiency question for controlled qubit gates",
+          "value": "Determines whether exact power-of-two order and finite Clifford hierarchy membership together suffice for a qubit unitary to stay within the hierarchy after adding one control."
+        },
+        "zh": {
+          "statement": "对每个非负整数 $n$，设 $U$ 是作用于 $n$ 个量子比特的酉矩阵。若 $U$ 属于 $n$ 量子比特 Clifford 层级的某个有限层，且其精确矩阵阶为 $2^m$，其中 $m$ 为某个非负整数，那么受控门\n$$\nC(U)=\\operatorname{diag}(I_{2^n},U)\n$$\n是否必属于 $(n+1)$ 量子比特 Clifford 层级的某个有限层？最左侧量子比特为控制位，在 $\\lvert 1\\rangle$ 对应的块上施加 $U$。",
+          "title": "安德森与魏珀特关于量子比特受控门的充分性问题",
+          "value": "判定精确矩阵阶为二的幂且属于某个有限 Clifford 层级的量子比特酉门，在加入一个控制位后是否仍属于某个有限层。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Jonas T. Anderson",
+          "Matthew Weippert"
+        ],
+        "locator": "Section Three, final paragraph on printed page six, the question about sufficiency.",
+        "path": "README.md",
+        "prior_credit": "Anderson and Weippert proved necessary conditions for qubit controlled gates in Section Two and discussed sufficiency for single-qubit Clifford targets and diagonal gates in Section Three. They asked the general sufficiency question at the end of Section Three.",
+        "revision": "fc3d8d46e1a6eead2328e0d097a2c8a975eeddd8",
+        "sha256": "001a6db4c263b4718881acc35151587ccbbe82e15edd14f5510db11bf1676421"
+      },
+      "state": "preparing",
+      "target_digest": "c9f68a06bfa905726de66c53aa9d63586e1721af7fd5d7bac8d0edad332b8fce"
+    }
+  }
 }
