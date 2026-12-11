@@ -1,0 +1,124 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every nonnegative integer $n$, let $U$ be an $n$-qubit unitary.",
+      "id": "unitary-domain",
+      "lean_fragment": "  ∀ (n : ℕ) (U : Matrix (Fin n → ZMod 2) (Fin n → ZMod 2) ℂ),\n    U ∈ Matrix.unitaryGroup (Fin n → ZMod 2) ℂ →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Use the computational basis indexed by $n$ bits. The Pauli group $\\mathcal P_n$ consists of all matrices $\\lambda\\bigotimes_{j=1}^{n} X^{a_j}Z^{b_j}$ with $|\\lambda|=1$ and $a_j,b_j\\in\\{0,1\\}$ at every site, where $X$ is the bit flip and $Z$ is the diagonal Pauli with entries $1,-1$.",
+      "id": "pauli-words",
+      "lean_fragment": "def AndersonWeippertQubitControl.pauli (n : ℕ) :\n    Set (Matrix (Fin n → ZMod 2) (Fin n → ZMod 2) ℂ) :=\n  {P | ∃ (c : ℂ) (a b : Fin n → ZMod 2), ‖c‖ = 1 ∧\n    P = c • ((fun i j => ∏ t : Fin n,\n      if i t = j t + a t then (-1 : ℂ) ^ (b t * j t).val else 0) :\n        Matrix (Fin n → ZMod 2) (Fin n → ZMod 2) ℂ)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Set $\\mathrm{CH}^{(n)}_1=\\mathcal P_n$. For every integer $k\\geq 1$, a unitary $V$ is in $\\mathrm{CH}^{(n)}_{k+1}$ if and only if $VPV^\\dagger\\in\\mathrm{CH}^{(n)}_k$ for every $P\\in\\mathcal P_n$.",
+      "id": "hierarchy-recursion",
+      "lean_fragment": "def AndersonWeippertQubitControl.cliffordHierarchy (n : ℕ) :\n    ℕ → Set (Matrix (Fin n → ZMod 2) (Fin n → ZMod 2) ℂ)\n  | 0 => ∅\n  | 1 => AndersonWeippertQubitControl.pauli n\n  | k + 2 => {V | V ∈ Matrix.unitaryGroup (Fin n → ZMod 2) ℂ ∧\n      ∀ P ∈ AndersonWeippertQubitControl.pauli n,\n        V * P * star V ∈ AndersonWeippertQubitControl.cliffordHierarchy n (k + 1)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Suppose that $U$ belongs to a finite level of the $n$-qubit Clifford hierarchy",
+      "id": "finite-input-level",
+      "lean_fragment": "    (∃ k : ℕ, U ∈ AndersonWeippertQubitControl.cliffordHierarchy n k) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "its exact matrix order is $2^m$ for some integer $m\\geq 0$.",
+      "id": "exact-dyadic-order",
+      "lean_fragment": "    (∃ m : ℕ, orderOf U = 2 ^ m) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Must the gate\n$$\nC(U)=\\operatorname{diag}(I_{2^n},U)\n$$\nbelong to a finite level of the $(n+1)$-qubit Clifford hierarchy? The leftmost qubit controls the gate and applies $U$ on the $\\lvert 1\\rangle$ block.",
+      "id": "controlled-gate",
+      "lean_fragment": "def AndersonWeippertQubitControl.controlled {n : ℕ}\n    (U : Matrix (Fin n → ZMod 2) (Fin n → ZMod 2) ℂ) :\n    Matrix (Fin (n + 1) → ZMod 2) (Fin (n + 1) → ZMod 2) ℂ :=\n  fun i j => if i 0 = j 0 then\n      (if i 0 = 1 then U (Fin.tail i) (Fin.tail j)\n        else (1 : Matrix (Fin n → ZMod 2) (Fin n → ZMod 2) ℂ) (Fin.tail i) (Fin.tail j))\n    else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "belong to a finite level of the $(n+1)$-qubit Clifford hierarchy?",
+      "id": "finite-output-level",
+      "lean_fragment": "    ∃ l : ℕ, AndersonWeippertQubitControl.controlled U ∈\n      AndersonWeippertQubitControl.cliffordHierarchy (n + 1) l",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The empty tensor product for $n=0$ is the one-dimensional identity.",
+      "id": "zero-target-bits",
+      "lean_fragment": "def AndersonWeippertQubitControl.pauli (n : ℕ) :\n    Set (Matrix (Fin n → ZMod 2) (Fin n → ZMod 2) ℂ) :=\n  {P | ∃ (c : ℂ) (a b : Fin n → ZMod 2), ‖c‖ = 1 ∧\n    P = c • ((fun i j => ∏ t : Fin n,\n      if i t = j t + a t then (-1 : ℂ) ^ (b t * j t).val else 0) :\n        Matrix (Fin n → ZMod 2) (Fin n → ZMod 2) ℂ)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The exact matrix order is the least positive integer $r$ for which $U^r=I$. It includes the phase of $U$ relative to the identity block, as captured by the signed equality in Theorem Two dot Four.",
+      "id": "exact-relative-phase",
+      "lean_fragment": "    (∃ m : ℕ, orderOf U = 2 ^ m) →",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-fc3d8d46e1a6eead2328e0d097a2c8a975eeddd8",
+  "reading": {
+    "en": {
+      "contribution": "The statement considers every finite qubit register and every unitary target in a finite hierarchy level whose exact matrix order is a power of two. It asks whether adding one control gives a gate in some finite level. The control applies the target on the basis-one block.",
+      "credit": "Jonas T. Anderson and Matthew Weippert pose this question in the final paragraph on printed page six of the third arXiv version of Controlled Gates in the Clifford Hierarchy. Section Two gives their necessary conditions. Section Three discusses the single-qubit Clifford and diagonal cases.",
+      "motivation": "Anderson and Weippert derived necessary conditions for controlled gates in the qubit Clifford hierarchy. They ask whether those conditions suffice for a target gate to yield a controlled gate in the hierarchy.",
+      "statement": "For every nonnegative integer $n$, let $U$ be an $n$-qubit unitary. Suppose that $U$ belongs to a finite level of the $n$-qubit Clifford hierarchy and that its exact matrix order is $2^m$ for some integer $m\\geq 0$. Must the gate\n$$\nC(U)=\\operatorname{diag}(I_{2^n},U)\n$$\nbelong to a finite level of the $(n+1)$-qubit Clifford hierarchy? The leftmost qubit controls the gate and applies $U$ on the $\\lvert 1\\rangle$ block.",
+      "title": "Anderson and Weippert’s sufficiency question for controlled qubit gates"
+    },
+    "zh": {
+      "contribution": "题面考察任意有限量子比特寄存器上的酉目标门，假设它属于某个有限层且精确矩阵阶为二的幂。问题是加入一个控制位后，所得门是否仍属于某个有限层。目标门作用在控制位为一的计算基块上。",
+      "credit": "乔纳斯·T·安德森与马修·魏珀特在《Clifford 层级中的受控门》第三版预印本印刷第六页末段提出此问。第二节给出必要条件。第三节讨论了单量子比特 Clifford 门和对角门的情形。",
+      "motivation": "安德森和魏珀特推导了受控门属于量子比特 Clifford 层级的必要条件，并进一步询问满足这些条件的目标门在加入控制位后是否仍属于该层级。",
+      "statement": "对每个非负整数 $n$，设 $U$ 是作用于 $n$ 个量子比特的酉矩阵。若 $U$ 属于 $n$ 量子比特 Clifford 层级的某个有限层，且其精确矩阵阶为 $2^m$，其中 $m$ 为某个非负整数，那么受控门\n$$\nC(U)=\\operatorname{diag}(I_{2^n},U)\n$$\n是否必属于 $(n+1)$ 量子比特 Clifford 层级的某个有限层？最左侧量子比特为控制位，在 $\\lvert 1\\rangle$ 对应的块上施加 $U$。",
+      "title": "安德森与魏珀特关于量子比特受控门的充分性问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-050042-6146-AndersonWeippertControlledQubitGateSufficiency",
+  "review_scope": {
+    "boundary_cases": "Level zero is empty, exponent zero admits the identity and the empty register is represented by a one-dimensional block. Its controlled scalar is diagonal.",
+    "correspondence": {
+      "conclusion": "The controlled operator belongs to some finite hierarchy level on the enlarged register. The witness may depend on the target gate.",
+      "correspondence": "The two premises encode target membership and the signed block-power condition specialized to qubit control. The resulting Lean implication expresses a positive answer to the sufficiency question.",
+      "definitions": "Section One fixes the control block and hierarchy recursion. Section Two permits unit-circle Pauli phases. The formalization uses computational bit strings, matrix conjugate transpose and exact matrix order.",
+      "hypotheses": "Quantify over all finite target registers and their unitary matrices. Require a finite input level and exact order equal to two raised to a nonnegative integer.",
+      "reviewer": "site-review-eD4ET5e7GVcgYcK-8gM0j8JevY29L-z3u2vA4qZ8p30",
+      "scope": "The frozen proposition asks for finite output membership. The adjacent question asks for a particular least level, and the conjecture on printed page seven asks for a necessary condition for qudit control.",
+      "source_statement": "The first question in the final paragraph on printed page six asks whether the necessary conditions from Section Two are sufficient for qubit controlled gates."
+    },
+    "dependencies": "The frozen file imports Mathlib and defines its own Pauli set, hierarchy and controlled gate. The source interpretation uses the signed block equality and the convention for Pauli phases.",
+    "domains": "The computational basis consists of finite strings of bits. Both Pauli exponents are bits at every site and the Pauli phase has complex norm one.",
+    "nonvacuity": "The identity is unitary, is a first-level Pauli and has order one. A single-qubit bit flip also meets the assumptions and has order two.",
+    "preparer": "site-publication-fc3d8d46e1a6eead2328e0d097a2c8a975eeddd8",
+    "reviewer": "site-review-eD4ET5e7GVcgYcK-8gM0j8JevY29L-z3u2vA4qZ8p30",
+    "source_sha256": "001a6db4c263b4718881acc35151587ccbbe82e15edd14f5510db11bf1676421",
+    "target_digest": "c9f68a06bfa905726de66c53aa9d63586e1721af7fd5d7bac8d0edad332b8fce"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jonas T. Anderson",
+      "Matthew Weippert"
+    ],
+    "locator": "Section Three, final paragraph on printed page six, the question about sufficiency.",
+    "path": "README.md",
+    "prior_credit": "Anderson and Weippert proved necessary conditions for qubit controlled gates in Section Two and discussed sufficiency for single-qubit Clifford targets and diagonal gates in Section Three. They asked the general sufficiency question at the end of Section Three.",
+    "revision": "fc3d8d46e1a6eead2328e0d097a2c8a975eeddd8",
+    "sha256": "001a6db4c263b4718881acc35151587ccbbe82e15edd14f5510db11bf1676421"
+  },
+  "source_digest": "001a6db4c263b4718881acc35151587ccbbe82e15edd14f5510db11bf1676421",
+  "sources": {
+    "README.md": {
+      "sha256": "001a6db4c263b4718881acc35151587ccbbe82e15edd14f5510db11bf1676421"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\n/-- Qubit Pauli strings with a unit-modulus scalar. -/\ndef AndersonWeippertQubitControl.pauli (n : ℕ) :\n    Set (Matrix (Fin n → ZMod 2) (Fin n → ZMod 2) ℂ) :=\n  {P | ∃ (c : ℂ) (a b : Fin n → ZMod 2), ‖c‖ = 1 ∧\n    P = c • ((fun i j => ∏ t : Fin n,\n      if i t = j t + a t then (-1 : ℂ) ^ (b t * j t).val else 0) :\n        Matrix (Fin n → ZMod 2) (Fin n → ZMod 2) ℂ)}\n\n/-- Level one is the Pauli group. -/\ndef AndersonWeippertQubitControl.cliffordHierarchy (n : ℕ) :\n    ℕ → Set (Matrix (Fin n → ZMod 2) (Fin n → ZMod 2) ℂ)\n  | 0 => ∅\n  | 1 => AndersonWeippertQubitControl.pauli n\n  | k + 2 => {V | V ∈ Matrix.unitaryGroup (Fin n → ZMod 2) ℂ ∧\n      ∀ P ∈ AndersonWeippertQubitControl.pauli n,\n        V * P * star V ∈ AndersonWeippertQubitControl.cliffordHierarchy n (k + 1)}\n\n/-- The leftmost qubit applies the target gate on its one block. -/\ndef AndersonWeippertQubitControl.controlled {n : ℕ}\n    (U : Matrix (Fin n → ZMod 2) (Fin n → ZMod 2) ℂ) :\n    Matrix (Fin (n + 1) → ZMod 2) (Fin (n + 1) → ZMod 2) ℂ :=\n  fun i j => if i 0 = j 0 then\n      (if i 0 = 1 then U (Fin.tail i) (Fin.tail j)\n        else (1 : Matrix (Fin n → ZMod 2) (Fin n → ZMod 2) ℂ) (Fin.tail i) (Fin.tail j))\n    else 0\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (U : Matrix (Fin n → ZMod 2) (Fin n → ZMod 2) ℂ),\n    U ∈ Matrix.unitaryGroup (Fin n → ZMod 2) ℂ →\n    (∃ k : ℕ, U ∈ AndersonWeippertQubitControl.cliffordHierarchy n k) →\n    (∃ m : ℕ, orderOf U = 2 ^ m) →\n    ∃ l : ℕ, AndersonWeippertQubitControl.controlled U ∈\n      AndersonWeippertQubitControl.cliffordHierarchy (n + 1) l\n",
+    "state": "preparing",
+    "target_digest": "c9f68a06bfa905726de66c53aa9d63586e1721af7fd5d7bac8d0edad332b8fce"
+  },
+  "target_id": "proposition"
+}
