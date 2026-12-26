@@ -1,0 +1,104 @@
+% Mathesis LaTeX template for research papers and short notes.
+% Shared typography: A4, 11pt, one column, 1in margins, Latin Modern,
+% and a common counter for mathematical environments.
+% Replace the upper-case placeholders and adapt the sections to the argument.
+% There is no required page count, section count or coverage table.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={A power-of-two-order gate whose controlled gate leaves the Clifford hierarchy},pdfauthor={Haobo Ma; The Omega Institute},pdfsubject={Quantum information; CC BY 4.0}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% The title states the result and the question it answers.
+\title{A power-of-two-order gate whose controlled gate leaves the Clifford hierarchy}
+\author{Haobo Ma\\\small \href{https://orcid.org/0009-0008-4944-977X}{ORCID 0009-0008-4944-977X}
+\and The Omega Institute\\\small A project of ChronoAI Pte.\ Ltd., Singapore}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+% State the question, principal result, exact scope and proof idea.
+% Mention formal verification here only when it is part of the contribution.
+We answer the sufficiency question of Anderson and Weippert in the negative. A two-qubit gate in the third Clifford level has exact order eight, while its singly controlled gate is outside every finite Clifford level. Conjugating selected Pauli strings reduces the exclusion to a cycle of two non-Pauli matrices. A Lean proof checks the exact frozen Lean4Human proposition.
+\end{abstract}
+
+\section{Introduction}
+% Explain the question, answer, significance and relation to previous work.
+% Cite a posed problem or borrowed result at its exact source location,
+% for example \cite[Theorem~1.2]{source}. Introduce notation as it is needed.
+
+Anderson and Weippert ask whether finite Clifford-hierarchy membership and power-of-two order suffice for a singly controlled qubit gate to remain in the hierarchy~\cite[Section~3, p.~6]{source}. Their positive cases include one-qubit Clifford gates and diagonal hierarchy gates. Our example has two target qubits. We use $\mathcal C_1$ for Pauli strings up to unit complex phase and $\mathcal C_{j+1}$ for the unitaries that send $\mathcal C_1$ into $\mathcal C_j$ by conjugation. Write $C(U)=\operatorname{diag}(I,U)$ for control on the first qubit.
+
+\section{Main result}
+% State the theorem early and give its complete proof. Add lemmas, examples,
+% further sections and appendices where the mathematical argument needs them.
+
+\begin{theorem}\label{thm:main}
+There is a two-qubit unitary $U\in\mathcal C_3$ of exact order eight such that $C(U)\notin\mathcal C_j$ for every $j\ge 1$.
+\end{theorem}
+
+\begin{proof}
+Order the target basis by $x+2y$ for bits $x,y$. Put $h=1/\sqrt2$, $a=(1+i)/2$, $b=(i-1)/2$, and $\omega=(1+i)h$. Take
+\[
+U=\begin{pmatrix}h&h&0&0\\0&0&b&-b\\0&0&h&h\\-a&a&0&0\end{pmatrix}
+=\operatorname{diag}(1,\omega,1,i\omega)\,\mathrm{CNOT}_{x\to y}S_xH_x.
+\]
+The factors are unitary. For the diagonal factor the phase exponent modulo eight is $f(x,y)=x+2xy$. Conjugating a Pauli with bit flips $(u,v)$ contributes the phase difference $f(x\oplus u,y\oplus v)-f(x,y)$, up to reversing its sign. Substituting $x\oplus u=u+(1-2u)x$ and the analogous expression for $y$ gives even linear coefficients and a quadratic coefficient $2[(1-2u)(1-2v)-1]$ divisible by four. The phase difference thus gives a product of $S$ powers, a $\mathrm{CZ}$ power and a scalar. Multiplying by the original Pauli gives a Clifford. Since the other factors on the right of the diagonal factor permute Paulis up to phase, $U\in\mathcal C_3$. Successive squaring gives
+\[
+ U^4=\begin{pmatrix}0&\alpha I_2\\ \bar\alpha I_2&0\end{pmatrix},
+ \qquad \alpha=(i-1)h.
+\]
+As $|\alpha|=1$, we have $U^8=I$. The zero diagonal of $U^4$ excludes all proper divisors of eight.
+
+Now write $F=X_{\mathrm{control}}\otimes I$, $W=UX_y$ and $B(A)=\begin{pmatrix}0&A^\dagger\\A&0\end{pmatrix}$ for a unitary $A$. Block multiplication gives
+\[
+C(U)(X_{\mathrm{control}}\otimes X_y)C(U)^\dagger=B(W),\qquad B(A)FB(A)^\dagger=B(A^2).
+\]
+For $Q=W^2$ and $R=W^4$, multiplication gives $Q^2=R$ and $R^2=Q$. These equalities can be checked by multiplying the displayed $U$ with the permutation that exchanges columns $0,2$ and columns $1,3$, then squaring three times. The first row of $Q$ starts with $(1/2,1/2)$ and that of $R$ with $(1/2,-i/2)$. The first row of $W$ has two entries equal to $h$. Thus $C(U)$, $B(W)$, $B(Q)$ and $B(R)$ each have a row containing two nonzero entries, while every Pauli has exactly one. Both $B(Q)$ and $B(R)$ are outside $\mathcal C_1$. If both are outside $\mathcal C_j$, the two conjugations by $F$ exclude both from $\mathcal C_{j+1}$. Induction and the two preceding conjugations then exclude $B(W)$ and $C(U)$ from every finite level.
+\end{proof}
+
+% Optional supporting material:
+% - Give the scope of Lean verification or finite computations where relevant,
+%   with a pinned .lean link or the exact finite domain and method.
+% - Use a comparison/coverage table only when it helps explain several results.
+% - Add acknowledgements, consequences or open questions when they add content.
+% - Use \appendix for lengthy supporting proofs that the main text references.
+
+\section{Formal verification}
+The certificate uses a quadratic algebra over $\mathbb Q$ for $h^2=1/2$, extended by $i^2=-1$. It evaluates the order and cycle identities exactly. For the third-level claim it computes all sixteen two-qubit Pauli conjugations and checks their action on all sixteen Pauli representatives, then extends the check to arbitrary unit scalar phases. The frozen target has SHA-256 \texttt{c9f68a06bfa905726de66c53aa9d63586}\allowbreak\texttt{e1721af7fd5d7bac8d0edad332b8fce}. Lean 4.35.0 checks its negation as \texttt{wishpool\_disproof} using the three standard axioms. The formalization settles the stated sufficiency question and does not classify which controlled gates belong to the hierarchy. The pinned target and publication status are available on the \href{https://lean4human.org/en/problems/L4H-20261211-050042-6146-AndersonWeippertControlledQubitGateSufficiency}{Lean4Human topic page}.
+
+\paragraph{Contributions.} Haobo Ma used Lean4Human and its agents to conduct this study. A Heca research session running Codex (gpt-6.2-sol) found and formalized the counterexample. A Codex coordinator replayed Lean and drafted this note. The workflow used Lean4Human Auto and Prove 2.17.1 and Lean 4.35.0. The project workflow used a Heca research agent to find the gate by a finite search, prove the exact matrix identities and formalize the recursive exclusion. It used a coordinator to replay the frozen target and check its correspondence with the manuscript. The Omega Institute is a project of ChronoAI Pte.\ Ltd.; Lean4Human provides the topic and proof infrastructure. The authors share responsibility for the accuracy of the manuscript and corrections. The submission account is \texttt{ElonSG}.
+
+\begin{thebibliography}{9}
+% Give checked bibliographic details. Use an actual DOI/arXiv identifier when
+% available, or an ISBN/stable URL with an entry number or version as needed.
+% OEIS entries, MathOverflow questions and problem collections may use URLs.
+\bibitem{source} Jonas T. Anderson and Matthew Weippert. \emph{Controlled Gates in the Clifford Hierarchy}. arXiv:2410.04711v3. \url{https://arxiv.org/abs/2410.04711v3}.
+
+\end{thebibliography}
+% Alternatively replace the thebibliography environment above with BibTeX:
+% \bibliographystyle{amsplain}
+% \bibliography{references}
+
+\smallskip
+% Our short notes use CC BY 4.0. For other manuscripts, use the authors'
+% actual approved licence and update the PDF metadata above accordingly.
+\noindent\small Copyright \copyright\ 2026 Haobo Ma and The Omega Institute.
+Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0).
+\end{document}
+% Lean4Human-Zenodo-v1 {"title":"A power-of-two-order gate whose controlled gate leaves the Clifford hierarchy","abstract":"We answer the sufficiency question of Anderson and Weippert in the negative. A two-qubit gate in the third Clifford level has exact order eight, while its singly controlled gate is outside every finite Clifford level. Conjugating selected Pauli strings reduces the exclusion to a cycle of two non-Pauli matrices. A Lean proof checks the exact frozen Lean4Human proposition.","authors":[{"given":"Haobo","family":"Ma","orcid":"0009-0008-4944-977X","contribution":"Used Lean4Human and its agents to select the question, find a two-qubit counterexample, formalize the hierarchy exclusion in Lean and develop this note."}],"project_contribution":"The project workflow used a Heca research agent to find the gate by a finite search, prove the exact matrix identities and formalize the recursive exclusion. It used a coordinator to replay the frozen target and check its correspondence with the manuscript.","ai_use":"A Heca research session running Codex (gpt-6.2-sol) found and formalized the counterexample. A Codex coordinator replayed Lean and drafted this note. The workflow used Lean4Human Auto and Prove 2.17.1 and Lean 4.35.0."}
